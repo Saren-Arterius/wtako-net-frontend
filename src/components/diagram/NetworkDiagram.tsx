@@ -286,7 +286,7 @@ export const NetworkDiagram = observer(() => {
     {/* cable labels + live traffic readout */}
     <Wl pos={{ left: "89mm", top: "62mm" }}><span>10G</span><Bps max={4000} maxTx={2000} host="192.168.0.1" nif="ext1" /></Wl>
     <Wl pos={{ left: "132mm", top: "55mm" }}><span>1G</span><Bps max={1000} host="192.168.0.208" nif="ether1" /></Wl>
-    <Wl pos={{ left: "134mm", top: "43mm" }}>{t("USB backup")}<Bps max={48} maxTx={6} host="192.168.0.1" nif="enp0s20f0u4" /></Wl>
+    <Wl pos={{ left: "134mm", top: "43mm" }}>{t("USB backup")}<Bps max={72} maxTx={24} host="192.168.0.1" nif="enp0s20f0u4" /></Wl>
     <Wl pos={{ left: "137mm", top: "90mm" }}><span>10G</span><Bps max={10000} host="192.168.0.1" nif="int1" reversed /></Wl>
     <Wl pos={{ left: "62mm", top: "105.5mm" }}><span>40G</span><Bps max={26000} host="192.168.0.1" nif="int3" reversed /></Wl>
     <Wl pos={{ left: "100mm", top: "105.5mm" }}><span>100G</span><Bps max={100000} host="192.168.0.1" nif="int2" /></Wl>
