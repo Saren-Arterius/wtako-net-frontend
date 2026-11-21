@@ -12,7 +12,7 @@ const t = (s: string) => store.t(s);
 
 // Perimeter chain: cards, labels and cables. Each stage is pushed down by
 // `sp` to give the cable edges (and their labels) room — narrow cards render
-// taller so it needs more; on desktop sp stops where the stats rule begins.
+// taller so it needs more.
 const PerimeterMap = () => {
   const narrow = useContext(NarrowCtx);
   const sp = narrow ? 9 : 4;
@@ -104,15 +104,6 @@ const PerimeterMap = () => {
 };
 
 export const SecurityDiagram = observer(() => {
-  const statItems = (
-    <>
-      <div><b className={styles.statB}>869</b><span className={styles.statS}>{t("IPS BANNED · 30 DAYS")}</span></div>
-      <div><b className={styles.statB}>1%</b><span className={styles.statS}>{t("FALSE POSITIVES · 30 DAYS")}</span></div>
-      <div><b className={styles.statB}>{t("60 s")}</b><span className={styles.statS}>{t("LOG TO BAN")}</span></div>
-      <div><b className={styles.statB}>32 GiB</b><span className={styles.statS}>{t("SCANNER BOMB")}</span></div>
-      <div><b className={styles.statB}>28</b><span className={styles.statS}>{t("VHOST LOGS WATCHED")}</span></div>
-    </>
-  );
   const rightCol = (
     <>
       {/* column divider */}
@@ -186,16 +177,12 @@ export const SecurityDiagram = observer(() => {
     </>
   );
   return (
-  <Canvas mapW={96} mapBottom={161} mapBottomNarrow={170} narrowMaxW={291} narrowTitle={<div className={styles.bh}>{t("The perimeter · outside in")}</div>} renderNarrow={() => <><div className={styles.statsFlow}>{statItems}</div><div className={styles.sideFlow}>{rightCol}</div></>}>
+  <Canvas mapW={96} mapBottom={161} mapBottomNarrow={170} narrowMaxW={291} narrowTitle={<div className={styles.bh}>{t("The perimeter · outside in")}</div>} renderNarrow={() => <div className={styles.sideFlow}>{rightCol}</div>}>
     <PerimeterMap />
 
     {/* column divider + right column: hidden in narrow mode, re-rendered
         below the canvas via renderNarrow */}
     <div className={styles.side}>{rightCol}</div>
-
-    <div className={styles.rule} />
-
-    <div className={styles.stats}>{statItems}</div>
   </Canvas>
   );
 });

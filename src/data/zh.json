@@ -370,11 +370,5 @@
   "· 3 ports · zero internet": "· 3 連接埠 · 零上網",
   "Accidental opens · wtako-monitor": "意外暴露 · wtako-monitor",
   "open ports": "開放連接埠",
-  "& public IP history · internal watch in case a port opens by accident": "與公網 IP 歷史 · 內部盯防誤開的連接埠",
-  "IPS BANNED · 30 DAYS": "封鎖 IP · 近一個月",
-  "FALSE POSITIVES · 30 DAYS": "誤報率 · 近一個月",
-  "60 s": "60 秒",
-  "LOG TO BAN": "從日誌到封鎖",
-  "SCANNER BOMB": "掃描器炸彈",
-  "VHOST LOGS WATCHED": "站點日誌監控"
+  "& public IP history · internal watch in case a port opens by accident": "與公網 IP 歷史 · 內部盯防誤開的連接埠"
 }
