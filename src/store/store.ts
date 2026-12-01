@@ -143,7 +143,7 @@ export class Store {
   }
 
   get navShouldShrinkNonMobile() {
-    return !this.navIsMobile && this.navScrollDown;
+    return !this.navIsMobile && this.lastScrollY > 5;
   }
 
   get navShouldShrinkMobile() {
