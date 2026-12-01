@@ -12,6 +12,11 @@ import Image from "next/image";
 const NAV_HEIGHT = 72; // px (h-20)
 const SCROLL_THRESHOLD = 5; // px threshold to trigger hide/show
 
+// Ease-out alpha curve (offset %, alpha), shared by blur masks and tint gradient.
+const EASE = [[0, 1], [12.5, 0.984], [25, 0.898], [37.5, 0.725], [50, 0.5], [62.5, 0.275], [75, 0.1], [87.5, 0.016], [100, 0]];
+// [blur px, mask start %] — stronger blur near the top, fading out in staggered bands.
+const BLUR_LAYERS = [[5.2, 0], [2.75, 30], [1.2, 60]];
+
 export const navItems = [
   { name: "HOME", path: "/" },
   { name: "ART", path: "/art" },
@@ -167,20 +172,40 @@ export const Navigation = observer(() => {
     };
   }, [store.tabPrefixWidthMobile]);
 
+  const scrolled = store.lastScrollY > 10;
+  const mediaPage = store.lastScrollY > 100 &&
+    (store.currentTabIdx === 1 || store.currentTabIdx === 2 || pathname.startsWith("/services/roast-me"));
+
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 border-b border-white/10 backdrop-blur-md z-50 md:translate-y-0 bg-black/${
-        store.lastScrollY > 100 &&
-        (store.currentTabIdx === 1 || store.currentTabIdx === 2 || pathname.startsWith("/services/roast-me"))
-          ? 50
-          : 10
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 md:translate-y-0"
       style={{
-        backdropFilter: 'blur(8px)',
         transform: store.navShouldShrinkMobile ? `translateY(-${NAV_HEIGHT}px)` : 'translateY(0)',
         transition: 'all 0.3s ease-in-out'
       }}
     >
+      {/* At top: flat bar. Scrolled: progressive blur bleeding below the bar (lifted from open-vsx.org).
+          Nav itself must not have backdrop-filter, or the nested blurs only see the nav's backdrop. */}
+      <div aria-hidden className={`absolute inset-0 -z-10 pointer-events-none border-b border-white/10 ${
+        mediaPage ? 'bg-black/50' : 'bg-black/10'}`}
+        style={{ backdropFilter: 'blur(8px)', opacity: scrolled ? 0 : 1, transition: 'opacity 0.35s' }} />
+      {BLUR_LAYERS.map(([blur, from]) => (
+        <div key={blur} aria-hidden className="absolute inset-x-0 top-0 -z-10 pointer-events-none"
+          style={{
+            height: 'calc(100% + 80px)',
+            backdropFilter: `blur(${blur}px) saturate(1.3)`,
+            maskImage: `linear-gradient(${EASE.map(([o, a]) => `rgba(0,0,0,${a}) ${from + o * 0.4}%`).join(',')})`,
+            opacity: scrolled ? 1 : 0,
+            transition: 'opacity 0.35s'
+          }} />
+      ))}
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 pointer-events-none"
+        style={{
+          height: 'calc(100% + 150px)',
+          background: `linear-gradient(${EASE.map(([o, a]) => `rgba(0,0,0,${(a * (mediaPage ? 0.7 : 0.45)).toFixed(3)}) ${o}%`).join(',')})`,
+          opacity: scrolled ? 1 : 0,
+          transition: 'opacity 0.35s'
+        }} />
       <div className="max-w-7xl mx-auto px-4 lg:px-6">
         <div className="flex items-center justify-between h-32 lg:h-20" style={{ transition: 'all 0.3s ease', height: (store.navIsMobile || store.navShouldShrinkNonMobile) ? 80 : 128 }}>
           <Link href="/" className="flex items-center gap-3">
