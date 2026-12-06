@@ -19,13 +19,13 @@ const filterOptions = [
 
 const ServiceCardContent = ({ service }: { service: Service }) => (
   <>
-    <div className="w-16 h-16 rounded-lg flex items-center justify-center flex-shrink-0">
+    <div className="w-16 h-16 rounded-lg flex items-center justify-center flex-shrink-0 mb-4">
       <FadeInImage
         src={service.iconUrl}
         alt={service.name}
         width={64}
         height={64}
-        className="object-contain mb-4"
+        className="object-contain"
       />
     </div>
     <h3 className="text-title text-md font-medium text-center truncate">{service.name}</h3>

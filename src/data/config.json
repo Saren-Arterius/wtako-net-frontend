@@ -149,6 +149,13 @@
       "url": "https://openwebui-ts.wtako.net",
       "lanUrl": "https://openwebui-ts.wtako.net",
       "type": "PRIVATE"
+    },
+    {
+      "name": "Pingora Stats",
+      "iconUrl": "/services/monitor.svg",
+      "url": "https://pingora-stats.wtako.net/",
+      "lanUrl": "https://pingora-stats.wtako.net/",
+      "type": "PRIVATE"
     }
   ],
   "music": [
