@@ -78,9 +78,11 @@ export const ServiceList = observer(() => {
     if (url.href !== window.location.href) window.history.pushState({}, '', url.toString());
   };
 
-  const filteredServices = services.filter((item) =>
-    filter === "ALL" ? true : item.type === filter
-  );
+  // public, private, then LAN only (the filter tab order); A-Z within each
+  const typeRank = (t: Service["type"]) => filterOptions.findIndex((o) => o.key === t);
+  const filteredServices = services
+    .filter((item) => (filter === "ALL" ? true : item.type === filter))
+    .sort((x, y) => typeRank(x.type) - typeRank(y.type) || x.name.localeCompare(y.name, "en", { sensitivity: "base" }));
 
   return (
     <div className="space-y-6">
