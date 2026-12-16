@@ -79,6 +79,12 @@
       "type": "PUBLIC"
     },
     {
+      "name": "Codec and QR Tools",
+      "iconUrl": "/services/tools.svg",
+      "url": "https://wtako.net/services/tools",
+      "type": "PUBLIC"
+    },
+    {
       "name": "Dropzone",
       "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/droppy.png",
       "url": "https://drop.wtako.net",
