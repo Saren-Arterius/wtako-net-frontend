@@ -198,3 +198,33 @@ input[type="range"]::-moz-range-thumb {
     backdrop-filter: blur(0px);
   }
 }
+/* drop page tile marks, after Dropzone 5: the tick passes through, the cross slides in and stays */
+@keyframes drop-mark-pass {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  30%,
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+
+@keyframes drop-mark-in {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
