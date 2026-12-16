@@ -118,49 +118,54 @@
       "name": "Jellyfin",
       "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/jellyfin.svg",
       "url": "https://jellyfin.wtako.net",
-      "lanUrl": "https://jellyfin-direct.wtako.net",
-      "type": "PRIVATE"
+      "type": "LAN"
     },
     {
       "name": "Immich",
       "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/immich-frame-light.svg",
       "url": "https://immich.wtako.net/",
-      "lanUrl": "http://100.64.0.1:2283",
       "type": "PRIVATE"
     },
     {
       "name": "Unifi Controller",
       "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/unifi.svg",
       "url": "https://unifi.wtako.net/",
-      "lanUrl": "https://100.64.0.1:8443",
-      "type": "PRIVATE"
+      "type": "LAN"
     },
     {
       "name": "Home Assistant",
       "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/home-assistant-alt.svg",
-      "url": "https://ha.wtako.net/",
-      "lanUrl": "https://ha-ts.wtako.net/",
-      "type": "PRIVATE"
+      "url": "https://ha-ts.wtako.net/",
+      "type": "LAN"
     },
     {
       "name": "Aria2",
       "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nextcloud-ncdownloader.png",
       "url": "https://aria2.wtako.net",
-      "lanUrl": "https://aria2-direct.wtako.net",
-      "type": "PRIVATE"
+      "type": "LAN"
     },
     {
       "name": "Open WebUI",
       "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/open-webui.svg",
-      "url": "https://openwebui-ts.wtako.net",
-      "lanUrl": "https://openwebui-ts.wtako.net",
-      "type": "PRIVATE"
+      "url": "https://openwebui.wtako.net",
+      "type": "LAN"
+    },
+    {
+      "name": "ntop",
+      "iconUrl": "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/ntop.png",
+      "url": "https://ntop.wtako.net",
+      "type": "LAN"
+    },
+    {
+      "name": "opencode",
+      "iconUrl": "/services/opencode.png",
+      "url": "https://opencode.wtako.net",
+      "type": "LAN"
     },
     {
       "name": "Pingora Stats",
       "iconUrl": "/services/monitor.svg",
       "url": "https://pingora-stats.wtako.net/",
-      "lanUrl": "https://pingora-stats.wtako.net/",
       "type": "PRIVATE"
     }
   ],

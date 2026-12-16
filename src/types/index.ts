@@ -74,8 +74,7 @@ export interface Service {
   name: string;
   iconUrl: string;
   url: string;
-  lanUrl?: string;
-  type: 'PUBLIC' | 'PRIVATE',
+  type: 'PUBLIC' | 'PRIVATE' | 'LAN',
 }
 
 export interface Content {

@@ -9,13 +9,18 @@ import { ContentPageHeader } from "@/components/ContentPageHeader";
 import { Service } from "@/types";
 import FadeInImage from "@/components/FadeInImage";
 
-const SYNC_KEY = "showLanUrl";
-
 const filterOptions = [
   { key: "ALL", label: "All" },
   { key: "PUBLIC", label: "Public" },
   { key: "PRIVATE", label: "Private" },
+  { key: "LAN", label: "LAN Only" },
 ] as const;
+
+const TYPE_COLORS: Record<Service["type"], string> = {
+  PUBLIC: "text-green-200/80 bg-green-200/10",
+  PRIVATE: "text-yellow-200/80 bg-yellow-200/10",
+  LAN: "text-blue-200/80 bg-blue-200/10",
+};
 
 const ServiceCardContent = ({ service }: { service: Service }) => (
   <>
@@ -30,17 +35,9 @@ const ServiceCardContent = ({ service }: { service: Service }) => (
     </div>
     <h3 className="text-title text-md font-medium text-center truncate">{service.name}</h3>
     <div className="flex gap-1 mt-2 flex-wrap justify-center">
-      <span className={`text-xs px-2 py-1 rounded ${service.type === "PUBLIC"
-        ? "text-green-200/80 bg-green-200/10"
-        : "text-yellow-200/80 bg-yellow-200/10"
-        }`}>
+      <span className={`text-xs px-2 py-1 rounded ${TYPE_COLORS[service.type]}`}>
         {store.t(filterOptions.find(o => o.key === service.type)?.label || service.type)}
       </span>
-      {service.lanUrl && (
-        <span className="text-xs px-2 py-1 rounded text-blue-200/80 bg-blue-200/10">
-          LAN
-        </span>
-      )}
     </div>
   </>
 );
@@ -55,7 +52,6 @@ const isExternalUrl = (url: string) => {
 
 export const ServiceList = observer(() => {
   const services = store.services;
-  const [showLanUrl, setShowLanUrl] = useState(false);
 
   const [filter, setFilter] = useState('ALL');
 
@@ -69,11 +65,6 @@ export const ServiceList = observer(() => {
     if (defaultFilter !== filter) {
       setFilter(defaultFilter);
     }
-
-    const saved = localStorage.getItem(SYNC_KEY);
-    if (saved !== null) {
-      setShowLanUrl(saved === "true");
-    }
   }, []);
 
   const updateFilter = (newFilter: string) => {
@@ -85,11 +76,6 @@ export const ServiceList = observer(() => {
       url.searchParams.set("filter", newFilter);
     }
     if (url.href !== window.location.href) window.history.pushState({}, '', url.toString());
-  };
-
-  const toggleLanUrl = (checked: boolean) => {
-    setShowLanUrl(checked);
-    localStorage.setItem(SYNC_KEY, checked.toString());
   };
 
   const filteredServices = services.filter((item) =>
@@ -109,22 +95,9 @@ export const ServiceList = observer(() => {
         hideSortButton={true}
       />
 
-      <div className="flex items-center gap-2">
-        <label className="relative inline-flex items-center cursor-pointer">
-          <input
-            type="checkbox"
-            checked={showLanUrl}
-            onChange={(e) => toggleLanUrl(e.target.checked)}
-            className="sr-only peer"
-          />
-          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer bg-white/20 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-400/60"></div>
-          <span className="ml-3 text-sm font-medium">{store.t('LAN URLs')}</span>
-        </label>
-      </div>
-
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
         {filteredServices.map((service: Service, index: number) => {
-          const targetUrl = showLanUrl && service.lanUrl ? service.lanUrl : service.url;
+          const targetUrl = service.url;
           const external = store.inited && isExternalUrl(targetUrl);
 
           return external ? (
