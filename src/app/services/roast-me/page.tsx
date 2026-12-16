@@ -137,7 +137,7 @@ const RoastForm = observer(() => {
               setDragOver(false);
               pickImage(e.dataTransfer.files[0] ?? null);
             }}
-            className={`flex items-center justify-center h-96 rounded-lg border border-dashed cursor-pointer transition-colors overflow-hidden ${
+            className={`flex items-center justify-center h-96 rounded-lg border-2 border-dashed cursor-pointer transition-colors overflow-hidden ${
               dragOver ? "border-highlight/60 bg-white/10" : "border-white/20 bg-white/5 hover:border-highlight/50"
             }`}
           >
@@ -166,9 +166,15 @@ const RoastForm = observer(() => {
                 <span className="text-subtitle">圖片去了黑洞</span>
               </div>
             ) : (
-              <span className={`text-sm ${badFile ? "text-red-300" : "text-subtitle/40"}`}>
-                {badFile ? "不支援的檔案格式" : "點選、拖曳或貼上（Ctrl+V）圖片"}
-              </span>
+              <div className="flex flex-col items-center gap-4">
+                <svg viewBox="0 0 24 24" className="w-32 h-32 fill-subtitle/30" aria-hidden="true">
+                  {/* material icon "present_to_all", same as the drop page */}
+                  <path d="M21 3H3c-1.11 0-2 .89-2 2v14c0 1.11.89 2 2 2h18c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 16.02H3V4.98h18v14.04zM10 12H8l4-4 4 4h-2v4h-4v-4z" />
+                </svg>
+                <span className={`text-xl font-light text-center px-4 ${badFile ? "text-red-300" : "text-subtitle/60"}`}>
+                  {badFile ? "不支援的檔案格式" : "點選、拖曳或貼上（Ctrl+V）圖片"}
+                </span>
+              </div>
             )}
           </label>
 
