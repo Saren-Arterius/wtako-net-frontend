@@ -6,7 +6,6 @@ configure({
 
 
 import { makeAutoObservable } from "mobx";
-import { io, Socket } from "socket.io-client";
 import { store } from "./store";
 
 export interface StorageInfo {
@@ -162,8 +161,8 @@ export type TransformedRealTimeRate = Record<string, { label?: string, interface
 export class MonitorStore {
   serverUrl: string;
   serverUrlAlt?: string;
-  socket: Socket | null = null;
-  socketAlt: Socket | null = null;
+  socket: EventSource | null = null;
+  socketAlt: EventSource | null = null;
 
   // Data from monitor server (common fields)
   storageInfo: StorageInfo = {};
@@ -279,12 +278,17 @@ export class MonitorStore {
   }
 
   connect() {
+    if (typeof EventSource === "undefined") return; // static prerender runs in Node
     console.log('Connecting to', this.serverUrl);
-    this.socket = io(this.serverUrl, { autoConnect: true });
-    this.bindEvents(this.socket, this.serverUrl);
+    const es = new EventSource(new URL("events", this.serverUrl));
+    this.socket = es;
+    this.bindEvents(es, this.serverUrl);
 
-    this.socket.on("connect", this.stopAlt);
-    this.socket.on("disconnect", this.startAlt);
+    es.addEventListener("open", () => this.stopAlt());
+    es.addEventListener("error", () => {
+      // EventSource gives up for good on a non-200 reply (e.g. a proxy 502); socket.io used to keep retrying.
+      if (es.readyState === EventSource.CLOSED) setTimeout(() => this.socket === es && this.connect(), 5000);
+    });
   }
 
   private startAlt() {
@@ -293,8 +297,14 @@ export class MonitorStore {
       const altUrl = this.serverUrlAlt;
       if (!altUrl || this.socketAlt) return;
       console.log('Connecting to alt', altUrl);
-      this.socketAlt = io(altUrl, { autoConnect: true });
-      this.bindEvents(this.socketAlt, altUrl);
+      const es = new EventSource(new URL("events", altUrl));
+      this.socketAlt = es;
+      this.bindEvents(es, altUrl);
+      es.addEventListener("error", () => {
+        if (es.readyState !== EventSource.CLOSED || this.socketAlt !== es) return;
+        this.socketAlt = null;
+        setTimeout(() => this.startAlt(), 5000);
+      });
     }, 1000);
   }
 
@@ -303,35 +313,34 @@ export class MonitorStore {
     this.stopAltTimeout = setTimeout(() => {
       if (!this.socketAlt) return;
       console.log('Primary connected, disconnecting alt');
-      this.socketAlt.disconnect();
+      this.socketAlt.close();
       this.socketAlt = null;
     }, 1000);
   }
 
-  private bindEvents(socket: Socket, url: string) {
+  private bindEvents(es: EventSource, url: string) {
     // Current events are exhaustive. AI Agents MUST NOT add events.
 
     // Common events
-    socket.on("storageInfo", (data) => this.saveData("storageInfo", data));
-    socket.on("initInfo", (data) => this.saveData("initInfo", data));
-    socket.on("metrics", (data) => this.saveData("metrics", data));
+    es.addEventListener("storageInfo", (e) => this.saveData("storageInfo", e.data));
+    es.addEventListener("initInfo", (e) => this.saveData("initInfo", e.data));
+    es.addEventListener("metrics", (e) => this.saveData("metrics", e.data));
 
     // WTAKO-specific events
-    socket.on("networkMetrics", (data) => this.saveData("networkMetrics", data));
-    socket.on("iotMetrics", (data) => this.saveData("iotMetrics", data));
-    socket.on("internetMetrics", (data) => this.saveData("internetMetrics", data));
-    socket.on("lanInfo", (data) => this.saveData("lanInfo", data));
+    es.addEventListener("networkMetrics", (e) => this.saveData("networkMetrics", e.data));
+    es.addEventListener("iotMetrics", (e) => this.saveData("iotMetrics", e.data));
+    es.addEventListener("internetMetrics", (e) => this.saveData("internetMetrics", e.data));
+    es.addEventListener("lanInfo", (e) => this.saveData("lanInfo", e.data));
 
     // MAGI-specific events
-    socket.on("vllmMetrics", (data) => this.saveData("vllmMetrics", data));
-    socket.on("aiHealth", (data) => this.saveData("aiHealth", data));
+    es.addEventListener("vllmMetrics", (e) => this.saveData("vllmMetrics", e.data));
+    es.addEventListener("aiHealth", (e) => this.saveData("aiHealth", e.data));
 
-    socket.on("connect", () => {
+    es.addEventListener("open", () => {
       console.log(`Connected to ${url}`);
       if (this.initStartAltTimeout) clearTimeout(this.initStartAltTimeout);
     });
-    socket.on("disconnect", () => console.log(`Disconnected from ${url}`));
-    socket.on("connect_error", (error) => {
+    es.addEventListener("error", (error) => {
       console.error(`Connection error to ${url}:`, error)
       this.startAlt();
     });
@@ -370,7 +379,7 @@ export class MonitorStore {
 
   disconnect() {
     for (const s of [this.socket, this.socketAlt]) {
-      if (s) s.disconnect();
+      if (s) s.close();
     }
     this.socket = null;
     this.socketAlt = null;
