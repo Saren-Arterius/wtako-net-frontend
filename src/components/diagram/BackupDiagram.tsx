@@ -131,7 +131,7 @@ export const BackupDiagram = observer(() => {
     <div className={styles.dsc} style={{ left: "10mm", top: "152.5mm", width: "132mm" }}>
       <div className={styles.fcol}>
         <div className={styles.bh3} style={{ marginTop: 0, letterSpacing: 0 }}>
-          {t("Snapshots")} 3✓ 2✓ <b>1✗</b> 1✓ 0✓
+          {t("Snapshots")} 3✓ 2✓ 1✓ 1✓ 0✓
         </div>
         <ul>
           <li>{t("hourly + daily + weekly · kept")} <b>{t("90 days")}</b></li>
